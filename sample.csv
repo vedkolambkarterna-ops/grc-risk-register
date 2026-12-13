@@ -1,0 +1,4 @@
+id,asset,scenario,likelihood,impact,owner,treatment
+R01,Identity service,Unauthorized account access,4,5,IT security,mitigate
+R02,Backup storage,Failed restore,3,5,IT operations,mitigate
+R03,Public website,Temporary outage,2,2,Web operations,accept
