@@ -7,11 +7,12 @@ REQUIRED = {"id", "asset", "scenario", "likelihood", "impact", "owner", "treatme
 
 def score(row):
     missing = REQUIRED - row.keys()
-    if missing or any(not str(row.get(k, "")).strip() for k in REQUIRED):
+    if missing or any(row[k] is None or not str(row[k]).strip() for k in REQUIRED):
         raise ValueError(f"Missing required risk data: {row.get('id', '?')}")
-    likelihood, impact = int(row["likelihood"]), int(row["impact"])
-    if not (1 <= likelihood <= 5 and 1 <= impact <= 5):
+    ratings = [str(row[k]).strip() for k in ("likelihood", "impact")]
+    if any(value not in {"1", "2", "3", "4", "5"} for value in ratings):
         raise ValueError("Likelihood and impact must be integers from 1 to 5")
+    likelihood, impact = map(int, ratings)
     if row["treatment"] not in {"mitigate", "accept", "transfer", "avoid"}:
         raise ValueError("Invalid risk treatment")
     value = likelihood * impact

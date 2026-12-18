@@ -6,6 +6,11 @@ def row(id="R01", likelihood="4", impact="5"):
                 likelihood=likelihood, impact=impact, owner="IT", treatment="mitigate")
 
 class RiskTests(unittest.TestCase):
+    def test_invalid_ratings_and_incomplete_rows(self):
+        for invalid in (row(impact=2.5), row(likelihood=True), {**row(), "owner": None}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                score(invalid)
+
     def test_critical(self):
         self.assertEqual(score(row())["level"], "critical")
 
