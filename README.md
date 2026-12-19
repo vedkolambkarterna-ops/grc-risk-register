@@ -29,6 +29,36 @@ R01 ranks first because 4 × 5 gives 20. Use whole numbers from 1 through 5 for 
 }
 ```
 
+## Reassess a risk after mitigation
+
+Suppose a control lowers R01’s likelihood from 4 to 2 while impact stays at 5. R02 now leads the queue. The original CSV stays intact.
+
+Run from the repository root in Bash or Zsh.
+
+```sh
+python <<'PY'
+import csv
+from risk import prioritize
+
+with open("sample.csv", encoding="utf-8", newline="") as source:
+    data = list(csv.DictReader(source))
+
+for row in data:
+    if row["id"] == "R01":
+        row["likelihood"] = "2"
+for risk in prioritize(data):
+    print(risk["id"], risk["score"], risk["level"])
+PY
+```
+
+Expected output
+
+```text
+R02 15 high
+R01 10 medium
+R03 4 low
+```
+
 ## Governance context
 
 The workflow illustrates risk identification, analysis, evaluation and treatment. The score bands are a project assumption, not an ISO 27001 requirement. A risk owner should agree on criteria, residual risk, treatment due dates and formal acceptance.
