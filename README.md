@@ -1,5 +1,21 @@
 # GRC Risk Register
 
+[Explore the interactive comparison](https://vedkolambkarterna-ops.github.io/grc.html) · [Sample results](results.json)
+
+## Which risk should the team address first?
+
+With impact held at five, a likelihood reduction from four to two drops R01 from 20 to 10. Backup recovery stays at 15 and moves to first place. A tie is sorted by ID.
+
+```mermaid
+flowchart TD
+    A["CSV register"] --> B["Validate and score"]
+    B --> C["Order by priority"]
+```
+
+With Python 3.10+ and the standard library, run `python scenarios.py` from the repository root to reproduce the comparison. Run `python -m unittest -v` to check the results.
+
+Validate the assumed reduction against control evidence. Keep the original assessment and document who accepts remaining risk.
+
 A transparent, CSV-driven risk assessment prototype for information security governance. It validates risk entries, scores likelihood × impact, assigns priority bands and produces a sorted JSON register.
 
 ## Run

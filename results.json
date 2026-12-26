@@ -1,0 +1,142 @@
+{
+  "Likelihood 4": [
+    {
+      "id": "R01",
+      "asset": "Identity service",
+      "scenario": "Unauthorized account access",
+      "likelihood": 4,
+      "impact": 5,
+      "owner": "IT security",
+      "treatment": "mitigate",
+      "score": 20,
+      "level": "critical"
+    },
+    {
+      "id": "R02",
+      "asset": "Backup storage",
+      "scenario": "Failed restore",
+      "likelihood": 3,
+      "impact": 5,
+      "owner": "IT operations",
+      "treatment": "mitigate",
+      "score": 15,
+      "level": "high"
+    },
+    {
+      "id": "R03",
+      "asset": "Public website",
+      "scenario": "Temporary outage",
+      "likelihood": 2,
+      "impact": 2,
+      "owner": "Web operations",
+      "treatment": "accept",
+      "score": 4,
+      "level": "low"
+    }
+  ],
+  "Likelihood 3": [
+    {
+      "id": "R01",
+      "asset": "Identity service",
+      "scenario": "Unauthorized account access",
+      "likelihood": 3,
+      "impact": 5,
+      "owner": "IT security",
+      "treatment": "mitigate",
+      "score": 15,
+      "level": "high"
+    },
+    {
+      "id": "R02",
+      "asset": "Backup storage",
+      "scenario": "Failed restore",
+      "likelihood": 3,
+      "impact": 5,
+      "owner": "IT operations",
+      "treatment": "mitigate",
+      "score": 15,
+      "level": "high"
+    },
+    {
+      "id": "R03",
+      "asset": "Public website",
+      "scenario": "Temporary outage",
+      "likelihood": 2,
+      "impact": 2,
+      "owner": "Web operations",
+      "treatment": "accept",
+      "score": 4,
+      "level": "low"
+    }
+  ],
+  "Likelihood 2": [
+    {
+      "id": "R02",
+      "asset": "Backup storage",
+      "scenario": "Failed restore",
+      "likelihood": 3,
+      "impact": 5,
+      "owner": "IT operations",
+      "treatment": "mitigate",
+      "score": 15,
+      "level": "high"
+    },
+    {
+      "id": "R01",
+      "asset": "Identity service",
+      "scenario": "Unauthorized account access",
+      "likelihood": 2,
+      "impact": 5,
+      "owner": "IT security",
+      "treatment": "mitigate",
+      "score": 10,
+      "level": "medium"
+    },
+    {
+      "id": "R03",
+      "asset": "Public website",
+      "scenario": "Temporary outage",
+      "likelihood": 2,
+      "impact": 2,
+      "owner": "Web operations",
+      "treatment": "accept",
+      "score": 4,
+      "level": "low"
+    }
+  ],
+  "Likelihood 1": [
+    {
+      "id": "R02",
+      "asset": "Backup storage",
+      "scenario": "Failed restore",
+      "likelihood": 3,
+      "impact": 5,
+      "owner": "IT operations",
+      "treatment": "mitigate",
+      "score": 15,
+      "level": "high"
+    },
+    {
+      "id": "R01",
+      "asset": "Identity service",
+      "scenario": "Unauthorized account access",
+      "likelihood": 1,
+      "impact": 5,
+      "owner": "IT security",
+      "treatment": "mitigate",
+      "score": 5,
+      "level": "low"
+    },
+    {
+      "id": "R03",
+      "asset": "Public website",
+      "scenario": "Temporary outage",
+      "likelihood": 2,
+      "impact": 2,
+      "owner": "Web operations",
+      "treatment": "accept",
+      "score": 4,
+      "level": "low"
+    }
+  ]
+}
